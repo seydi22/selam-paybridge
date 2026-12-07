@@ -1,6 +1,6 @@
 # Deuxième application sur la VM, à côté du portail PNAM.
 # Aucun port n'est publié sur l'hôte : l'adresse publique reste celle du
-# portail (port 80). nginx joint ce conteneur par son nom sur le réseau pnam.
+# portail (port 80). Le conteneur pnam-proxy est déjà sur ce réseau.
 # URL publique : http://82.151.70.92/moov/callback
 
 services:
@@ -40,4 +40,4 @@ services:
 networks:
   pnam:
     external: true
-    name: pnam
+    name: pnambackeng_pnam-network
