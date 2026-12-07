@@ -1,0 +1,19 @@
+{
+  "name": "moov-selampay-bridge",
+  "version": "1.0.0",
+  "description": "Pont SOAP Huawei CPS (Moov Money) vers REST GET SelamPay",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.12.0",
+    "axios": "^1.7.9",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^4.5.1"
+  }
+}
