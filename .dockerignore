@@ -1,0 +1,9 @@
+node_modules
+npm-debug.log
+.git
+.vercel
+data
+.env
+test
+*.log
+tmp-*.js

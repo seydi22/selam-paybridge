@@ -1,0 +1,43 @@
+# Deuxième application sur la VM, à côté du portail PNAM.
+# Aucun port n'est publié sur l'hôte : l'adresse publique reste celle du
+# portail (port 80). nginx joint ce conteneur par son nom sur le réseau pnam.
+# URL publique : http://82.151.70.92/moov/callback
+
+services:
+  bridge:
+    build: .
+    image: moov-selampay-bridge
+    container_name: moov-selampay-bridge
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "3000"
+      NODE_ENV: production
+      TRUST_PROXY: "1"
+      SELAMPAY_URL: ${SELAMPAY_URL:-https://sptest.selampay.com/smvconfirm}
+      SELAMPAY_TIMEOUT_MS: ${SELAMPAY_TIMEOUT_MS:-60000}
+      TOKEN_SUFFIX: ${TOKEN_SUFFIX:-moovmoney}
+      DEFAULT_TEL: ${DEFAULT_TEL:-00000000}
+    volumes:
+      - ./data:/app/data
+    networks:
+      - pnam
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+networks:
+  pnam:
+    external: true
+    name: pnam
